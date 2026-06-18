@@ -1,0 +1,4 @@
+_deps_cache/
+build/
+cmake-build-*/
+.DS_Store
