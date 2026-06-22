@@ -28,7 +28,7 @@ endmacro()
 # ── fpm: Fixed Point Math (header-only) ───────────────────────────
 if(EXISTS "${FETCHCONTENT_BASE_DIR}/fpm-src/include")
     add_library(fpm INTERFACE)
-    target_include_directories(fpm INTERFACE ${FETCHCONTENT_BASE_DIR}/fpm-src/include)
+    target_include_directories(fpm SYSTEM INTERFACE ${FETCHCONTENT_BASE_DIR}/fpm-src/include)
 else()
     FetchContent_Declare(fpm
         GIT_REPOSITORY https://github.com/MikeLankamp/fpm.git
@@ -39,7 +39,7 @@ else()
         FetchContent_Populate(fpm)
     endif()
     add_library(fpm INTERFACE)
-    target_include_directories(fpm INTERFACE ${fpm_SOURCE_DIR}/include)
+    target_include_directories(fpm SYSTEM INTERFACE ${fpm_SOURCE_DIR}/include)
 endif()
 message(STATUS "✓ fpm v1.1.0")
 
