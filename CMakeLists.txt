@@ -225,6 +225,17 @@ if(BUILD_TESTS)
         FetchContent_MakeAvailable(googletest)
     endif()
     message(STATUS "✓ GTest v1.14.0")
+
+    # RapidCheck — property-based testing (one test file needs it)
+    if(EXISTS "${FETCHCONTENT_BASE_DIR}/rapidcheck-src")
+        add_subdirectory(${FETCHCONTENT_BASE_DIR}/rapidcheck-src ${FETCHCONTENT_BASE_DIR}/rapidcheck-build)
+    else()
+        FetchContent_Declare(rapidcheck
+            GIT_REPOSITORY https://github.com/emil-e/rapidcheck.git
+            GIT_SHALLOW TRUE)
+        FetchContent_MakeAvailable(rapidcheck)
+    endif()
+    message(STATUS "✓ RapidCheck (property-based testing)")
 endif()
 
 # ── Optional: Google Benchmark ────────────────────────────────────
