@@ -92,14 +92,14 @@ if(EXISTS "${FETCHCONTENT_BASE_DIR}/spdlog-src/CMakeLists.txt")
 else()
     FetchContent_Declare(spdlog
         GIT_REPOSITORY https://github.com/gabime/spdlog.git
-        GIT_TAG v1.13.0
+        GIT_TAG v1.14.1
         GIT_SHALLOW TRUE)
     set(SPDLOG_BUILD_SHARED OFF CACHE BOOL "" FORCE)
     set(SPDLOG_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
     set(SPDLOG_BUILD_TESTS OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(spdlog)
 endif()
-message(STATUS "✓ spdlog v1.13.0")
+message(STATUS "✓ spdlog v1.14.1")
 
 # ── nlohmann_json: JSON for API responses ─────────────────────────
 if(EXISTS "${FETCHCONTENT_BASE_DIR}/nlohmann_json-src/CMakeLists.txt")
